@@ -13,8 +13,21 @@ This script uses Robocopy to back up a Windows user's files before a reinstall, 
 - Backs up the current Windows user's files
 - Includes OneDrive, Dropbox and Google Drive
 - Skips temporary files and common cache folders
+- Auto-detects a removable USB drive
+- Allows the user to choose a different backup drive
+- Shows file progress, copied data and ETA using Robocopy
+- Can be stopped and run again later
 - Creates a backup log
-- Easy to use
+
+---
+
+## How stopping and restarting works
+
+You can press `CTRL+C` to stop the backup.
+
+You can run the script again later.
+
+Robocopy will only copy new or changed files, so it will not start from scratch.
 
 ---
 
@@ -51,15 +64,16 @@ This script uses Robocopy to back up a Windows user's files before a reinstall, 
 ## How to use
 
 1. Download `ccc-user-backup.bat`
-2. Plug in an external hard drive.
+2. Plug in an external hard drive or USB drive.
 3. Right-click the script.
 4. Select **Run as administrator**.
-5. Enter the destination drive letter (for example `E:`).
-6. Wait for the backup to finish.
-7. Open the backup folder.
-8. Confirm your important files have been copied.
-9. Open a few files to make sure they work.
-10. Only wipe, reinstall or replace the computer after verifying the backup.
+5. The script will try to detect the backup drive.
+6. Press `ENTER` to use the detected drive, or type another drive letter.
+7. Wait for the backup to finish.
+8. Open the backup folder.
+9. Check your important files.
+10. Open several files to make sure they work.
+11. Only wipe, reinstall or replace the computer after verifying the backup.
 
 ---
 
@@ -84,7 +98,7 @@ Before wiping or reinstalling a computer:
 - Check Downloads
 - Check Pictures
 - Check Videos
-- Check OneDrive (if used)
+- Check OneDrive, Dropbox or Google Drive if used
 - Check any work folders
 - Open several files to confirm they are readable
 
@@ -96,7 +110,7 @@ Only proceed once you are happy the backup is complete.
 
 This script is provided free by **Computer Computer Computer**.
 
-If you need help with:
+For help with:
 
 - IT Support
 - Microsoft 365
